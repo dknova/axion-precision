@@ -1,0 +1,211 @@
+/* Capabilities: cards that stack as you scroll, each with an angled photo */
+#capabilities {
+  padding-block: 88px;
+  max-width: 1240px;
+}
+#capabilities > h2 {
+  text-align: center;
+  font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+  margin: 0 auto 48px;
+}
+#capabilities .grid {
+  display: block;
+  margin: 0;
+  counter-reset: cap;
+}
+#capabilities article {
+  --bg: #0f161f;
+  --ink: #fff;
+  --soft: #b6c6d8;
+  --i: 0;
+  counter-increment: cap;
+  position: sticky;
+  top: calc(92px + var(--i) * 16px);
+  height: 460px;
+  margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 56px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--bg);
+  box-shadow: 0 -10px 40px #0f161f33;
+}
+#capabilities article:nth-child(2) {
+  --i: 1;
+  --bg: #fff;
+  --ink: #111820;
+  --soft: #45525f;
+}
+#capabilities article:nth-child(3) {
+  --i: 2;
+  --bg: #1c65ab;
+  --soft: #dcebfa;
+}
+#capabilities article:nth-child(4) {
+  --i: 3;
+}
+#capabilities article:nth-child(5) {
+  --i: 4;
+  --bg: #fff;
+  --ink: #111820;
+  --soft: #45525f;
+}
+#capabilities article:nth-child(6) {
+  --i: 5;
+  --bg: #1c65ab;
+  --soft: #dcebfa;
+  margin-bottom: 0;
+}
+#capabilities article::before {
+  content: counter(cap, decimal-leading-zero);
+  position: static;
+  height: auto;
+  background: none;
+  font:
+    700 clamp(4rem, 8vw, 7rem)/1 "Chakra Petch",
+    sans-serif;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--soft);
+  margin-bottom: 24px;
+}
+#capabilities article::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  background: center/cover no-repeat;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  transition: scale 0.8s;
+}
+#capabilities article:nth-child(1)::after {
+  background-image: url("../assets/services/cnc-machining.jpg");
+}
+#capabilities article:nth-child(2)::after {
+  background-image: url("../assets/services/cnc-turning.jpg");
+}
+#capabilities article:nth-child(3)::after {
+  background-image: url("../assets/services/custom-fabrication.jpg");
+  background-position: 36% center;
+}
+#capabilities article:nth-child(4)::after {
+  background-image: url("../assets/services/assembly.jpg");
+  background-position: 66% center;
+}
+#capabilities article:nth-child(5)::after {
+  background-image: url("../assets/services/quality-inspection.jpg");
+  background-position: center 35%;
+}
+#capabilities article:nth-child(6)::after {
+  background-image: url("../assets/services/rapid-prototyping.jpg");
+}
+#capabilities svg {
+  display: none;
+}
+#capabilities h3 {
+  color: var(--ink);
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  max-width: 38%;
+  margin-bottom: 14px;
+}
+#capabilities p {
+  color: var(--soft);
+  font-size: 17px;
+  max-width: 36%;
+}
+@media (max-height: 620px), (max-width: 900px) {
+  #capabilities article {
+    position: relative;
+    top: 0;
+  }
+}
+@media (max-width: 900px) {
+  #capabilities {
+    padding-block: 56px;
+  }
+  #capabilities article {
+    height: auto;
+    justify-content: flex-start;
+    padding: 244px 24px 28px;
+    margin-bottom: 20px;
+  }
+  #capabilities article::after {
+    width: 100%;
+    height: 220px;
+    bottom: auto;
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  }
+  #capabilities article::before {
+    font-size: 3rem;
+    margin-bottom: 12px;
+  }
+  #capabilities h3,
+  #capabilities p {
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #capabilities article::after {
+    transition: none;
+  }
+}
+/* Live effects over each photo */
+#capabilities .fx {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  cursor: default;
+  pointer-events: none;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+}
+@media (max-width: 900px) {
+  #capabilities .fx {
+    width: 100%;
+    height: 220px;
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  }
+}
+
+/* Capability cards: extra detail */
+#capabilities article::before {
+  font-size: clamp(3.5rem, 6vw, 5rem);
+  margin-bottom: 14px;
+}
+#capabilities .cap-list {
+  list-style: disc;
+  margin: 14px 0 0;
+  padding-left: 18px;
+  max-width: 36%;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#capabilities .cap-link {
+  align-self: flex-start;
+  margin-top: 16px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+@media (max-width: 1100px) {
+  #capabilities article {
+    height: auto;
+    min-height: 460px;
+  }
+}
+@media (max-width: 900px) {
+  #capabilities article {
+    min-height: 0;
+  }
+  #capabilities .cap-list {
+    max-width: none;
+  }
+}

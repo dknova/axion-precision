@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f6f9;
+  --panel: #e1e8f0;
+  --ink: #111820;
+  --mute: #45525f;
+  --blue: #1c65ab;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.6 "IBM Plex Sans",
+    sans-serif;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3 {
+  font-family: "Chakra Petch", sans-serif;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(2.4rem, 7vw, 5rem);
+}
+h2 {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+p {
+  color: var(--mute);
+  max-width: 65ch;
+}
+button,
+input,
+textarea,
+.cta {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid #9fadbc;
+  padding: 8px 14px;
+  border-radius: 2px;
+  text-decoration: none;
+}
+button {
+  cursor: pointer;
+}
+button[aria-pressed="true"],
+.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+:focus-visible {
+  outline: 3px solid var(--mute);
+}
+body {
+  background: linear-gradient(
+      160deg,
+      #f2f4f6 0%,
+      #d6dde4 35%,
+      #eef1f4 60%,
+      #c8d2dc 100%
+    )
+    fixed;
+  min-height: 100vh;
+}

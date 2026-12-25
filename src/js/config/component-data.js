@@ -1,0 +1,51 @@
+// x: assembled position, dx: explode offset, url: optional GLB
+export default [
+  {
+    id: "housing",
+    name: "Outer housing",
+    spec: "CNC-machined aluminium alloy. Structural protection.",
+    x: 0,
+    dx: -2.3,
+    url: "models/housing.glb",
+  },
+  {
+    id: "shaft",
+    name: "Input shaft",
+    spec: "Precision-ground alloy steel. Rotational transmission.",
+    x: 0.1,
+    dx: -0.9,
+    url: "models/input-shaft.glb",
+  },
+  {
+    id: "gear",
+    name: "Gear assembly",
+    spec: "Hardened steel gear. Mechanical power transfer.",
+    x: -0.1,
+    dx: 0.5,
+    url: "models/gear-assembly.glb",
+  },
+  {
+    id: "bearing",
+    name: "Bearing assembly",
+    spec: "High-load precision bearing. Rotational support.",
+    x: 0.45,
+    dx: 1.6,
+    url: "models/bearing.glb",
+  },
+  {
+    id: "ring",
+    name: "Retaining ring",
+    spec: "Holds components in position.",
+    x: 0.72,
+    dx: 2.4,
+    url: "models/retaining-ring.glb",
+  },
+  {
+    id: "plate",
+    name: "Mounting plate",
+    spec: "Multi-axis machined mounting interface.",
+    x: 0.9,
+    dx: 3.2,
+    url: "models/mounting-plate.glb",
+  },
+];

@@ -1,0 +1,607 @@
+/* Components: a light showcase, one large part on a turned-metal disc */
+#components {
+  max-width: none;
+  margin: 0;
+  padding: 72px max(20px, calc((100% - 1200px) / 2));
+  background: #d6e6f7;
+  color: #101a26;
+}
+#components h2 {
+  margin: 0 0 24px;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing: -0.03em;
+  color: #101a26;
+}
+#components .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin: 0;
+}
+#components .grid article {
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: none;
+  overflow: hidden;
+  backdrop-filter: none;
+  filter: none;
+  transform: none;
+  translate: none;
+}
+#components .grid article::before,
+#components .grid article::after {
+  content: none;
+}
+#components .part-art {
+  position: relative;
+  height: 220px;
+}
+#components .part-art > * {
+  position: relative;
+}
+#components .part-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 16px #16263a55);
+}
+#components .grid h3 {
+  margin: 12px 0 8px;
+  color: #101a26;
+  font-size: 20px;
+}
+#components .grid p {
+  margin: 0 0 16px;
+  color: #46566a;
+}
+#components .grid ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#components .grid li {
+  padding: 6px 14px;
+  border: 1px solid #1c65ab;
+  border-radius: 4px;
+  color: #14497d;
+  font-size: 14px;
+}
+/* Scroll showcase, switched on by part-selector.js */
+#components.scrolly {
+  padding-block: 0;
+  height: calc(100vh + var(--parts) * 65vh);
+}
+#components .pin {
+  position: sticky;
+  top: 76px;
+  height: calc(100vh - 76px);
+  height: calc(100svh - 76px);
+  box-sizing: border-box;
+  padding-block: 28px 20px;
+  display: flex;
+  flex-direction: column;
+}
+#components.scrolly .grid {
+  display: block;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+#components.scrolly .grid article {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 1fr auto auto auto 1fr / minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 40px;
+  padding: 0;
+  background: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+#components.scrolly .grid article.on {
+  visibility: visible;
+  opacity: 1;
+}
+#components.scrolly .part-art {
+  grid-area: 1/2/-1/3;
+  height: 100%;
+  min-height: 0;
+  transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  translate: 80px 0;
+}
+#components.scrolly .on .part-art {
+  translate: 0;
+}
+#components.scrolly .part-art::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  height: 92%;
+  aspect-ratio: 1;
+  max-width: 100%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, #ffffff00 0 5px, #8796a526 6px 7px),
+    conic-gradient(#fff, #cfd8df, #fff, #cfd8df, #fff);
+}
+#components.scrolly .grid h3 {
+  grid-area: 2/1;
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+#components.scrolly .grid p {
+  grid-area: 3/1;
+  margin: 0 0 24px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+#components.scrolly .grid ul {
+  grid-area: 4/1;
+  align-self: start;
+}
+#components .strip {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 16px 0 0;
+  background: none;
+}
+#components .strip button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border: 0;
+  border-top: 3px solid #b9c4ce;
+  border-radius: 0;
+  background: none;
+  color: #46566a;
+  font:
+    600 13px "IBM Plex Sans",
+    sans-serif;
+  cursor: pointer;
+}
+#components .strip button img {
+  width: 100%;
+  height: 52px;
+  object-fit: contain;
+}
+#components .strip button[aria-current="true"] {
+  border-top-color: #1c65ab;
+  background: #fff;
+  color: #101a26;
+}
+#components .strip button:focus-visible {
+  outline: 2px solid #1c65ab;
+  outline-offset: 2px;
+}
+@media (max-width: 860px) {
+  #components .pin {
+    padding-block: 16px 12px;
+  }
+  #components.scrolly {
+    padding-block: 0;
+  }
+  #components.scrolly .grid article {
+    display: flex;
+    flex-direction: column;
+  }
+  #components.scrolly .part-art {
+    flex: 1;
+  }
+  #components.scrolly .grid h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+  #components.scrolly .grid p {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  #components .strip button {
+    font-size: 0;
+    gap: 0;
+  }
+  #components .strip button img {
+    height: 36px;
+  }
+}
+/* Darker metal for the still pictures, to match the spinning part */
+#components .part-art img {
+  filter: brightness(0.62) drop-shadow(0 18px 16px #16263a55);
+}
+#components .strip button img {
+  filter: brightness(0.62);
+}
+/* Detail rows for each part */
+#components .grid dl {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#components .grid dl div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #c3ced8;
+}
+#components .grid dt {
+  font-weight: 600;
+  color: #101a26;
+}
+#components .grid dd {
+  margin: 0;
+  color: #46566a;
+}
+#components.scrolly .grid article {
+  grid-template: 1fr auto auto auto auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
+}
+#components.scrolly .grid h3 {
+  font-size: clamp(1.5rem, min(3.4vw, 5.5vh), 3rem);
+  margin-bottom: 10px;
+}
+#components.scrolly .grid p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+#components.scrolly .grid dl {
+  grid-area: 4/1;
+  margin-bottom: 12px;
+}
+#components.scrolly .grid ul {
+  grid-area: 5/1;
+}
+@media (max-height: 720px) {
+  #components .grid dl {
+    font-size: 13px;
+  }
+  #components .grid dl div {
+    padding: 4px 0;
+  }
+  #components.scrolly h2 {
+    margin-bottom: 8px;
+  }
+  #components .grid li {
+    padding: 3px 10px;
+  }
+}
+@media (max-width: 860px) {
+  #components.scrolly .grid article {
+    display: flex;
+  }
+  #components.scrolly .part-art {
+    min-height: 90px;
+  }
+  #components.scrolly h2 {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+  }
+  #components.scrolly .grid h3 {
+    font-size: 1.25rem;
+    margin: 6px 0;
+  }
+  #components.scrolly .grid p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  #components .grid dl {
+    font-size: 11.5px;
+    margin-bottom: 8px;
+  }
+  #components .grid dl div {
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 8px;
+    padding: 3px 0;
+  }
+  #components .grid li {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+}
+/* Part details as a dark navy spec panel, one icon per row */
+#components .grid dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff24;
+  box-shadow: 0 20px 40px #0f2a4a45;
+}
+#components .grid dl div {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 16px;
+  border: 0;
+  background: #10243d;
+}
+#components .grid dl div::before {
+  content: "";
+  grid-row: 1/3;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2f8ae0, #3fc0d6);
+  mask: var(--i) center/100% no-repeat;
+  -webkit-mask: var(--i) center/100% no-repeat;
+  transform: scale(0.72);
+}
+#components .grid dt {
+  color: #7fd0f0;
+  font:
+    700 15px "Chakra Petch",
+    sans-serif;
+}
+#components .grid dd {
+  grid-column: 2;
+  color: #e6eef8;
+}
+#components .grid dl div:nth-child(1) {
+  --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M12%202v4M12%2018v4M2%2012h4M18%2012h4M5%205l3%203M16%2016l3%203M19%205l-3%203M8%2016l-3%203%27/%3E%3C/svg%3E");
+}
+#components .grid dl div:nth-child(2) {
+  --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l9%205v8l-9%205-9-5V8zM3%208l9%205%209-5M12%2013v8%27/%3E%3C/svg%3E");
+}
+#components .grid dl div:nth-child(3) {
+  --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l2%207%207%202-7%202-2%207-2-7-7-2%207-2z%27/%3E%3C/svg%3E");
+}
+#components .grid dl div:nth-child(4) {
+  --i: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M8%2012l3%203%205-6%27/%3E%3C/svg%3E");
+}
+#components .grid li {
+  border: 0;
+  border-radius: 999px;
+  background: #1c65ab;
+  color: #fff;
+  font-weight: 600;
+}
+@media (max-width: 860px) {
+  #components .grid dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 7px 9px;
+  }
+  #components .grid dl div::before {
+    display: none;
+  }
+  #components .grid dd {
+    grid-column: 1;
+  }
+  #components .grid dt {
+    font-size: 12px;
+  }
+}
+@media (max-height: 720px) {
+  #components .grid dl div {
+    padding: 7px 12px;
+    row-gap: 0;
+  }
+}
+/* Blue disc behind the spinning part */
+#components.scrolly .part-art::before {
+  background:
+    repeating-radial-gradient(circle, #ffffff00 0 5px, #ffffff59 6px 7px),
+    conic-gradient(#b9d5f6, #5b93d3, #b9d5f6, #5b93d3, #b9d5f6);
+}
+/* Section depth: drawing-sheet grid over soft colour glows */
+#components {
+  background:
+    linear-gradient(#1c65ab1a 1px, #0000 1px) 0 0/100% 48px,
+    linear-gradient(90deg, #1c65ab1a 1px, #0000 1px) 0 0/48px 100%,
+    radial-gradient(circle at 75% 45%, #9cc6f7, #0000 42%),
+    radial-gradient(circle at 5% 90%, #c9c4f4, #0000 38%),
+    linear-gradient(160deg, #f4f9ff, #cfe1f5);
+}
+#components h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1c65ab, #3fc0d6);
+}
+/* Dashed measuring ring around the part */
+#components.scrolly .part-art::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  height: 100%;
+  aspect-ratio: 1;
+  max-width: 108%;
+  border: 1.5px dashed #1c65ab80;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+#components .strip button {
+  border-radius: 14px;
+  border: 1px solid #fff;
+  background: #ffffffa6;
+  box-shadow: 0 8px 20px #10243d1a;
+}
+#components .strip button[aria-current="true"] {
+  border-color: #1c65ab;
+  background: linear-gradient(145deg, #10243d, #1a4470);
+  color: #fff;
+}
+#components .strip button[aria-current="true"] img {
+  filter: brightness(1.5);
+}
+/* Colour gradients pinned to the screen: blue, violet and teal */
+#components {
+  overflow-x: clip;
+}
+#components .pin::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(#1c65ab14 1px, #0000 1px) 0 0/100% 48px,
+    linear-gradient(90deg, #1c65ab14 1px, #0000 1px) 0 0/48px 100%,
+    radial-gradient(circle at 8% 12%, #8fc2ff, #0000 45%),
+    radial-gradient(circle at 92% 18%, #c3b5fa, #0000 45%),
+    radial-gradient(circle at 80% 92%, #8fe0e6, #0000 45%),
+    radial-gradient(circle at 15% 95%, #b9c9fb, #0000 40%),
+    #eef5fd;
+}
+#components h2 {
+  background: linear-gradient(90deg, #10243d, #1c65ab 60%, #7a6fd0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+#components .grid dl {
+  background: linear-gradient(135deg, #10243d, #1c4f85 60%, #3b3f86);
+}
+#components .grid li {
+  background: linear-gradient(135deg, #1c65ab, #3fa9d6);
+}
+#components .grid dl div {
+  background: transparent;
+  box-shadow: 0 0 0 0.5px #ffffff2e;
+}
+#components .pin::before {
+  top: -10px;
+}
+/* Spec panel in deep teal */
+#components .grid dl {
+  background: linear-gradient(135deg, #062f33, #0b5a5c 60%, #128077);
+}
+#components .grid dt {
+  color: #8ff0d8;
+}
+#components .grid dl div::before {
+  filter: hue-rotate(-45deg) brightness(1.3);
+}
+#components .grid li {
+  background: linear-gradient(135deg, #0b5a5c, #128077);
+}
+#components .strip button[aria-current="true"] {
+  border-color: #128077;
+  background: linear-gradient(145deg, #062f33, #0b5a5c);
+}
+
+/* One colour theme per part: panel, pill, disc and tab stay in step */
+#components .grid article:nth-child(1),
+#components .strip button:nth-child(1) {
+  --d: #0b2447;
+  --m: #1c5fa8;
+  --l: #9fd0ff;
+  --p: #c3dcf8;
+  --x: #5b93d3;
+}
+#components .grid article:nth-child(2),
+#components .strip button:nth-child(2) {
+  --d: #062f33;
+  --m: #10766e;
+  --l: #8ff0d8;
+  --p: #bdeee4;
+  --x: #45b3a3;
+}
+#components .grid article:nth-child(3),
+#components .strip button:nth-child(3) {
+  --d: #24124a;
+  --m: #5b3aa6;
+  --l: #d3c2ff;
+  --p: #ddd2fa;
+  --x: #9276d6;
+}
+#components .grid article:nth-child(4),
+#components .strip button:nth-child(4) {
+  --d: #43101f;
+  --m: #a12d4a;
+  --l: #ffc2cf;
+  --p: #f8d0d8;
+  --x: #d8738a;
+}
+#components .grid article:nth-child(5),
+#components .strip button:nth-child(5) {
+  --d: #3d1f06;
+  --m: #9a5410;
+  --l: #ffd59a;
+  --p: #f9e0bd;
+  --x: #dd9c4e;
+}
+#components .grid article:nth-child(6),
+#components .strip button:nth-child(6) {
+  --d: #10301a;
+  --m: #2f7a3d;
+  --l: #bdf0b0;
+  --p: #d0ecc8;
+  --x: #72b069;
+}
+#components .grid article dl {
+  background: linear-gradient(135deg, var(--d), var(--m));
+}
+#components .grid article dt {
+  color: var(--l);
+}
+#components .grid article dl div::before {
+  background: var(--l);
+  filter: none;
+}
+#components .grid article li {
+  background: linear-gradient(135deg, var(--d), var(--m));
+}
+#components.scrolly .grid article .part-art::before {
+  background:
+    repeating-radial-gradient(circle, #ffffff00 0 5px, #ffffff59 6px 7px),
+    conic-gradient(var(--p), var(--x), var(--p), var(--x), var(--p));
+}
+#components.scrolly .grid article .part-art::after {
+  border-color: var(--x);
+}
+#components .strip button[aria-current="true"] {
+  border-color: var(--m);
+  background: linear-gradient(145deg, var(--d), var(--m));
+}
+/* Headline underlined by a drawing-style dimension line with end ticks and arrows */
+#components h2 {
+  background: none;
+  color: #0b2447;
+  font-size: clamp(1.8rem, min(4vw, 6.5vh), 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+#components h2::after {
+  width: 100%;
+  height: 16px;
+  margin-top: 6px;
+  border-radius: 0;
+  background:
+    linear-gradient(#1c65ab, #1c65ab) left/2px 100% no-repeat,
+    linear-gradient(#1c65ab, #1c65ab) right/2px 100% no-repeat,
+    conic-gradient(from 60deg at 0 50%, #1c65ab 60deg, #0000 0) 2px 50%/12px
+      12px no-repeat,
+    conic-gradient(from 240deg at 100% 50%, #1c65ab 60deg, #0000 0)
+      calc(100% - 2px) 50%/12px 12px no-repeat,
+    linear-gradient(#1c65ab, #1c65ab) center/100% 2px no-repeat;
+}

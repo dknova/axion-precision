@@ -1,0 +1,59 @@
+/* Screen-size fixes. Imported last so these win. */
+/* Menu button up to 900px (covers phones held sideways) */
+@media (max-width: 900px) {
+  body header #menu {
+    display: block;
+  }
+  body header nav {
+    display: none;
+  }
+  body header nav.open {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-height: calc(100vh - 90px);
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  header nav .links {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  body header nav .cta {
+    text-align: center;
+    flex-shrink: 0;
+  }
+}
+/* Component spec boxes are too narrow for icons on small laptops and tablets */
+@media (min-width: 861px) and (max-width: 1280px) {
+  #components .grid dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 8px 10px;
+  }
+  #components .grid dl div::before {
+    display: none;
+  }
+  #components .grid dd {
+    grid-column: 1;
+  }
+}
+/* Very small phones */
+@media (max-width: 360px) {
+  header strong {
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+  #industries .grid h3 {
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+  #components .grid dl {
+    grid-template-columns: 1fr;
+  }
+  #about .grid h3 {
+    font-size: 0.95rem;
+  }
+}

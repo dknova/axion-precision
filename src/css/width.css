@@ -1,0 +1,23 @@
+/* Same slim side gutter as the navbar, on every section */
+:root {
+  --gx: clamp(16px, 3vw, 44px);
+}
+body section:not(#top) {
+  max-width: none;
+}
+body section:not(#top):not(#industries):not(#contact):not(#process) {
+  padding-inline: var(--gx);
+}
+body #industries:not(.story) {
+  padding-inline: var(--gx);
+}
+body #contact {
+  margin-inline: var(--gx);
+  padding: 0;
+}
+body footer.foot .f-cols {
+  padding-inline: var(--gx);
+}
+body footer.foot .f-legal {
+  margin-inline: var(--gx);
+}

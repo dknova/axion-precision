@@ -1,0 +1,17 @@
+/* Muted factory backdrop so the 3D parts stand out */
+#top::after {
+  background: linear-gradient(
+    #eef4fbe0,
+    #eef4fb60 24%,
+    #eef4fb00 40%,
+    #eef4fb00 80%,
+    #e6eff966
+  );
+}
+#top > #hall {
+  inset: -10px;
+  filter: blur(2px) saturate(0.3) contrast(0.8) brightness(0.82);
+}
+#top #viewer canvas {
+  filter: drop-shadow(0 18px 22px #0b132059);
+}

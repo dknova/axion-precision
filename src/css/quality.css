@@ -1,0 +1,266 @@
+#quality .qa h2 {
+  text-align: center;
+  margin: 0 0 36px;
+}
+.qa-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.qa figure {
+  margin: 0;
+  text-align: center;
+}
+.qa figure svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8/5;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #c3cfdd;
+  border-radius: 4px;
+  background:
+    linear-gradient(#1668b312 1px, transparent 1px) 0 0/20px 20px,
+    linear-gradient(90deg, #1668b312 1px, transparent 1px) 0 0/20px 20px,
+    #fbfcfe;
+  fill: none;
+  stroke: #141a22;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.qa figure .d {
+  stroke: #1668b3;
+}
+.qa figure .c {
+  stroke: #7b8a9e;
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+}
+.qa figure .o {
+  fill: #1668b3;
+  stroke: none;
+}
+.qa figure .k {
+  stroke: #fff;
+  stroke-width: 4;
+}
+#quality .qa h3 {
+  margin: 20px 0 6px;
+  font-size: 1.4rem;
+  color: #141a22;
+}
+#quality .qa p {
+  margin: 0 auto;
+  max-width: 32ch;
+  color: #4a5666;
+}
+@media (max-width: 640px) {
+  .qa-row {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+.floor {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 28px;
+}
+.floor ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.floor li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 12px;
+  border-bottom: 1px solid #b9c5d4;
+  font:
+    500 1.1rem/1.4 "Chakra Petch",
+    sans-serif;
+  color: #141a22;
+  cursor: default;
+}
+.floor li b {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #1668b3;
+  color: #1668b3;
+}
+.floor li:hover,
+.floor li:focus-visible {
+  background: #fff;
+}
+.floor li:hover b,
+.floor li:focus-visible b {
+  background: #1668b3;
+  color: #fff;
+}
+.floor svg {
+  width: 100%;
+  height: auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: #141a22;
+  border-radius: 12px;
+  fill: none;
+  stroke: #7f93ab;
+  stroke-width: 1.5;
+}
+.floor .wall {
+  stroke: #c9d6e6;
+  stroke-width: 4;
+}
+.floor .z rect {
+  fill: #1b2430;
+  stroke: #33445a;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
+}
+.floor .z circle {
+  fill: #141a22;
+  stroke: #6cbcff;
+}
+.floor text {
+  fill: #fff;
+  stroke: none;
+  font:
+    600 14px "Chakra Petch",
+    sans-serif;
+  text-anchor: middle;
+}
+.floor:has(.l1:is(:hover, :focus)) .z1 rect,
+.floor:has(.l2:is(:hover, :focus)) .z2 rect,
+.floor:has(.l3:is(:hover, :focus)) .z3 rect,
+.floor:has(.l4:is(:hover, :focus)) .z4 rect,
+.floor .z:hover rect {
+  fill: #1668b3;
+  stroke: #9fd2ff;
+}
+@media (max-width: 800px) {
+  .floor {
+    grid-template-columns: 1fr;
+  }
+}
+.floor-gl {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/10;
+  border-radius: 12px;
+}
+.floor li.on {
+  background: #fff;
+}
+.floor li.on b {
+  background: #1668b3;
+  color: #fff;
+}
+#infrastructure.pinned {
+  height: 450vh;
+  overflow: visible;
+}
+.pinned .infra {
+  position: sticky;
+  top: 104px;
+  height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+}
+.pinned .floor {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+}
+.pinned .floor ul {
+  align-self: center;
+}
+.pinned .floor-gl {
+  aspect-ratio: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.floor li {
+  transition:
+    opacity 0.3s,
+    background 0.3s;
+  cursor: pointer;
+}
+.floor li.wait {
+  opacity: 0.3;
+}
+@media (max-width: 800px) {
+  .pinned .floor {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .pinned .floor li {
+    padding: 7px 8px;
+    font-size: 0.9rem;
+  }
+  .pinned h2 {
+    font-size: 1.4rem;
+    margin: 0;
+  }
+}
+
+/* Space between the intro line and the cards */
+#quality .qa h2 + p {
+  margin-bottom: 56px;
+}
+@media (max-width: 900px) {
+  #quality .qa h2 + p {
+    margin-bottom: 32px;
+  }
+}
+
+/* Light panel behind the 3D factory floor */
+body .floor .floor-gl {
+  background: #e8f1fb;
+  border: 1px solid #1668b326;
+}
+
+/* Gradients for the Infrastructure section */
+body section#infrastructure {
+  background:
+    radial-gradient(circle at 8% 15%, #bfe3ff 0, #0000 42%),
+    radial-gradient(circle at 92% 90%, #d5ccfa 0, #0000 45%),
+    linear-gradient(135deg, #f4f9ff, #e3eefb 55%, #e9edfb);
+}
+body #infrastructure .floor .floor-gl {
+  background: linear-gradient(
+    160deg,
+    #fff 0,
+    #d6e9ff 45%,
+    #b8cdf5 75%,
+    #cfc4f3
+  );
+}
+body #infrastructure .floor li.on,
+body #infrastructure .floor li:hover,
+body #infrastructure .floor li:focus-visible {
+  background: linear-gradient(100deg, #155a9e, #2784d6 55%, #3fa9d6);
+  color: #fff;
+  opacity: 1;
+  border-radius: 12px;
+}
+body #infrastructure .floor li.on b,
+body #infrastructure .floor li:hover b,
+body #infrastructure .floor li:focus-visible b {
+  background: #fff;
+  color: #155a9e;
+}
+body #infrastructure .floor li.wait:not(:hover) {
+  opacity: 0.75;
+}

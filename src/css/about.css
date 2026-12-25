@@ -1,0 +1,292 @@
+/* About: graphite band with a drawing-sheet grid */
+#about {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-rows: auto auto;
+  column-gap: 72px;
+  align-content: center;
+  padding: 96px max(24px, calc(50% - 600px));
+  color: #f2f6fa;
+  background:
+    linear-gradient(#6fb6ff0f 1px, transparent 1px) 0 0/44px 44px,
+    linear-gradient(90deg, #6fb6ff0f 1px, transparent 1px) 0 0/44px 44px,
+    radial-gradient(circle at 85% 20%, #1c65ab66, transparent 55%),
+    #0f161f;
+}
+#about > h2 {
+  align-self: end;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+#about > h2::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-bottom: 24px;
+  background: linear-gradient(90deg, #2f8ae0, #3fa9d6);
+}
+#about > p {
+  align-self: start;
+  color: #aebdcd;
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 50ch;
+}
+#about .grid {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0;
+  background: #8fc4ff33;
+  border: 1px solid #8fc4ff33;
+  border-radius: 18px;
+  overflow: hidden;
+}
+#about article {
+  border-radius: 0;
+  padding: 36px 28px;
+  background: #121b26;
+  transition: background 0.25s;
+}
+#about article:hover {
+  background: #17263a;
+}
+#about article::before {
+  inset: 0 auto auto 28px;
+  width: 32px;
+  height: 3px;
+  background: #3fa9d6;
+}
+#about h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  color: #fff;
+  margin-bottom: 10px;
+}
+#about article p {
+  color: #93a6ba;
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  #about {
+    grid-template-columns: 1fr;
+    padding-block: 56px;
+  }
+  #about .grid {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 32px;
+  }
+  #about article {
+    padding: 24px 16px;
+  }
+}
+/* Story below the figures, revealed word by word on scroll */
+#about .story {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 80px;
+}
+#about .story .lead {
+  grid-column: 1/-1;
+  margin: 0 0 40px;
+  max-width: 28ch;
+  font:
+    500 clamp(1.7rem, 3.6vw, 3rem)/1.3 "Chakra Petch",
+    sans-serif;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+#about .story div {
+  border-top: 1px solid #8fc4ff40;
+  padding-top: 20px;
+}
+#about .story h3 {
+  font-size: 1.25rem;
+  color: #8fd0ff;
+  margin: 0 0 12px;
+}
+#about .story div p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #e6eef8;
+}
+@media (max-width: 900px) {
+  #about .story {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 48px;
+  }
+  #about .story .lead {
+    margin-bottom: 8px;
+  }
+}
+
+/* Figures as four staggered colour tiles with a large icon */
+#about .grid {
+  gap: 18px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  padding-bottom: 28px;
+}
+#about .grid article {
+  min-height: 170px;
+  padding: 28px;
+  border-radius: 24px 24px 24px 4px;
+  box-shadow: 0 18px 32px #0006;
+  overflow: hidden;
+}
+#about .grid article:nth-child(even) {
+  top: 28px;
+  position: relative;
+}
+#about .grid article::before {
+  content: none;
+}
+#about .grid article::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  bottom: -18px;
+  width: 120px;
+  height: 120px;
+  opacity: 0.28;
+  background: center/contain no-repeat;
+  pointer-events: none;
+}
+#about .grid h3 {
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+}
+#about .grid article p {
+  color: #fff;
+  font-size: 15px;
+  max-width: 20ch;
+}
+@media (max-width: 900px) {
+  #about .grid {
+    gap: 12px;
+  }
+  #about .grid article {
+    padding: 20px 14px;
+    min-height: 140px;
+  }
+  #about .grid h3 {
+    font-size: 1.25rem;
+  }
+}
+#about .grid article:nth-child(1),
+#about .grid article:nth-child(1):hover {
+  background: linear-gradient(140deg, #1c65ab, #2f9be0);
+}
+#about .grid article:nth-child(1)::after {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273%27/%3E%3Cpath%20d%3D%27M12%201v6M12%2017v6M1%2012h6M17%2012h6%27/%3E%3C/svg%3E");
+}
+#about .grid article:nth-child(2),
+#about .grid article:nth-child(2):hover {
+  background: linear-gradient(140deg, #10766e, #1fae9c);
+}
+#about .grid article:nth-child(2)::after {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203v18M12%2012l8-4M12%2012l-8-4M4%208l8-5%208%205v9l-8%204-8-4z%27/%3E%3C/svg%3E");
+}
+#about .grid article:nth-child(3),
+#about .grid article:nth-child(3):hover {
+  background: linear-gradient(140deg, #5b3aa6, #8a68d8);
+}
+#about .grid article:nth-child(3)::after {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2710%27%20cy%3D%2710%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M15%2015l6%206M7%2010l2%202%204-4%27/%3E%3C/svg%3E");
+}
+#about .grid article:nth-child(4),
+#about .grid article:nth-child(4):hover {
+  background: linear-gradient(140deg, #a85a12, #e08f2e);
+}
+#about .grid article:nth-child(4)::after {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2021V10l6%204v-4l6%204V4h6v17z%27/%3E%3C/svg%3E");
+}
+/* One "About us" title over the whole section */
+#about::before {
+  content: "About us";
+  grid-column: 1/-1;
+  margin-bottom: 48px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #8fc4ff40;
+  color: #8fd0ff;
+  font:
+    700 clamp(1.6rem, 3vw, 2.4rem) "Chakra Petch",
+    sans-serif;
+}
+#about .grid {
+  grid-row: 2/4;
+}
+#about .grid h3 {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  #about .grid {
+    grid-row: auto;
+  }
+  #about .grid h3 {
+    font-size: 1.15rem;
+  }
+}
+/* Real "About us" headline with the same dimension line as Precision components */
+#about::before {
+  content: none;
+}
+#about > h2.title {
+  grid-column: 1/-1;
+  justify-self: start;
+  margin: 0 0 56px;
+  color: #fff;
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+#about > h2.title::before {
+  content: none;
+}
+#about > h2.title::after {
+  content: "";
+  display: block;
+  height: 16px;
+  margin-top: 10px;
+  background:
+    linear-gradient(#7cc4ff, #7cc4ff) left/2px 100% no-repeat,
+    linear-gradient(#7cc4ff, #7cc4ff) right/2px 100% no-repeat,
+    conic-gradient(from 60deg at 0 50%, #7cc4ff 60deg, #0000 0) 2px 50%/12px
+      12px no-repeat,
+    conic-gradient(from 240deg at 100% 50%, #7cc4ff 60deg, #0000 0)
+      calc(100% - 2px) 50%/12px 12px no-repeat,
+    linear-gradient(#7cc4ff, #7cc4ff) center/100% 2px no-repeat;
+}
+/* Minimal headline: plain type and one short rule */
+#about > h2.title {
+  margin: 0 0 40px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  text-shadow: none;
+  color: #fff;
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+#about > h2.title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin-top: 16px;
+  background: #7cc4ff;
+}
+#about > h2:not(.title)::before {
+  content: none;
+}

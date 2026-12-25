@@ -1,0 +1,32 @@
+/* Light version of the About section. Delete the import in main.js to go back to dark. */
+body section#about {
+  color: #14202e;
+  background:
+    linear-gradient(#1668b30d 1px, transparent 1px) 0 0/44px 44px,
+    linear-gradient(90deg, #1668b30d 1px, transparent 1px) 0 0/44px 44px,
+    linear-gradient(160deg, #f7fafe, #e8f1fb);
+}
+body section#about > p {
+  color: #3d4d60;
+}
+body section#about h2.title:not(#x) {
+  color: #1668b3;
+}
+body section#about h2.title:not(#x)::before {
+  background: #1668b3;
+}
+body section#about .story .lead {
+  color: #101b29;
+}
+body section#about .story div {
+  border-top-color: #1668b33d;
+}
+body section#about .story h3 {
+  color: #1668b3;
+}
+body section#about .story div p {
+  color: #2f3f52;
+}
+body section#about .grid article {
+  box-shadow: 0 14px 28px #1c3d6330;
+}

@@ -1,0 +1,32 @@
+section,
+footer {
+  max-width: 1200px;
+  margin: auto;
+  padding: 48px 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+article {
+  border-top: 2px solid var(--blue);
+  padding-top: 12px;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 480px;
+}
+td {
+  padding: 10px;
+  border-bottom: 1px solid var(--panel);
+}
+summary {
+  padding: 10px 0;
+  cursor: pointer;
+}

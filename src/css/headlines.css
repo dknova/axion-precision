@@ -1,0 +1,34 @@
+body section:not(#top) h2:not(#x) {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+body section#about h2.title:not(#x) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #7cc4ff;
+}
+body section#about h2.title:not(#x)::after {
+  display: none;
+}
+body section#about h2.title:not(#x)::before {
+  content: "";
+  display: block;
+  flex: none;
+  width: 36px;
+  height: 2px;
+  margin: 0;
+  background: #7cc4ff;
+}
+@media (max-width: 800px) {
+  body section#infrastructure.pinned h2:not(#x) {
+    font-size: 1.35rem;
+  }
+}

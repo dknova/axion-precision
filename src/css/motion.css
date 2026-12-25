@@ -1,0 +1,78 @@
+/* Hover, focus and menu transitions */
+@media (prefers-reduced-motion: no-preference) {
+  #about .grid article,
+  #components .grid article,
+  .qa-flow li,
+  .qa-row > *,
+  #specs li {
+    transition:
+      translate 0.35s,
+      box-shadow 0.35s;
+  }
+  #industries .grid > * {
+    transition:
+      scale 0.35s,
+      filter 0.35s;
+  }
+  #capabilities article img {
+    transition: scale 0.8s;
+  }
+  #top a,
+  #contact button,
+  .cap-list ~ a,
+  .f-cols a {
+    transition:
+      translate 0.25s,
+      color 0.25s,
+      background-color 0.25s,
+      box-shadow 0.25s;
+  }
+  #contact input,
+  #contact textarea,
+  #contact select,
+  .floor li,
+  .proc-rail > * {
+    transition:
+      border-color 0.25s,
+      box-shadow 0.25s,
+      background-color 0.35s,
+      color 0.35s;
+  }
+  #contact input:focus,
+  #contact textarea:focus,
+  #contact select:focus {
+    box-shadow: 0 0 0 4px #1668b32e;
+  }
+  header nav.open {
+    animation: menu-in 0.28s ease-out;
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      translate: 0 -10px;
+    }
+  }
+  @media (hover: hover) {
+    #about .grid article:hover,
+    #components .grid article:hover,
+    .qa-flow li:hover,
+    .qa-row > *:hover {
+      translate: 0 -6px;
+    }
+    #specs li:hover {
+      translate: -4px 0;
+    }
+    #industries .grid > *:hover {
+      scale: 1.04;
+      filter: brightness(1.12);
+    }
+    #capabilities article:hover img {
+      scale: 1.05;
+    }
+    #top a:hover,
+    #contact button:hover,
+    .f-cols a:hover {
+      translate: 0 -2px;
+    }
+  }
+}

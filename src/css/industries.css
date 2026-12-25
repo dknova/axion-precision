@@ -1,0 +1,75 @@
+/* Industries as an interlocking honeycomb */
+#industries{--w:clamp(260px,min(36vw,37vh),330px);max-width:none;padding:56px 20px}
+#industries h2{text-align:center;margin:0 0 48px;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.03em}
+#industries .grid{display:grid;grid-template-columns:repeat(3,calc(var(--w)*.75 + 10px));grid-auto-rows:calc(var(--w)*.866 + 12px);justify-content:center;gap:0;padding:0 calc(var(--w)*.125) calc(var(--w)*.433);margin:0}
+#industries .grid article{justify-self:center;width:var(--w);height:calc(var(--w)*.866);box-sizing:border-box;margin:0;padding:24px calc(var(--w)*.17);border:0;border-radius:0;box-shadow:none;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;transform:none;opacity:1;filter:none;transition:filter .25s,scale .25s}
+#industries .grid article:nth-child(3n+2){translate:0 50%}
+#industries .grid article:hover{filter:brightness(1.15);scale:1.04}
+#industries .grid article::before{content:"";position:static;flex:none;width:44px;height:44px;margin-bottom:12px;background:center/contain no-repeat}
+#industries .grid article::after{content:none}
+#industries .grid h3{margin:0 0 8px;color:#fff;font-size:clamp(1rem,1.8vw,1.35rem);line-height:1.2}
+#industries .grid p{margin:0;color:#fff;font-size:clamp(.8rem,1.2vw,.95rem);line-height:1.45}
+@media(max-width:860px){#industries{padding:56px 16px}#industries .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-auto-rows:auto;gap:10px;padding:0}#industries .grid article{width:100%;height:auto;min-height:190px;padding:28px 14px;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}#industries .grid article:nth-child(3n+2){translate:none}}
+#industries .grid article:nth-child(1){background:linear-gradient(150deg,#14457f,#2f8ae0)}
+#industries .grid article:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%202c1.5%200%202%202%202%204v3l8%205v2l-8-2v4l3%202v1l-5-1-5%201v-1l3-2v-4l-8%202v-2l8-5V6c0-2%20.5-4%202-4z%27/%3E%3C/svg%3E")}
+#industries .grid article:nth-child(2){background:linear-gradient(150deg,#0b5a5c,#19a58f)}
+#industries .grid article:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2016v-4l3-6h12l3%206v4zM3%2012h18M6%2016v3M18%2016v3%27/%3E%3C/svg%3E")}
+#industries .grid article:nth-child(3){background:linear-gradient(150deg,#3b2175,#7a55cc)}
+#industries .grid article:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2021h9M8%2021v-5l-3-7%206-4%206%204M17%209l3%201M17%209l-1%204%27/%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%275%27%20r%3D%272%27/%3E%3C/svg%3E")}
+#industries .grid article:nth-child(4){background:linear-gradient(150deg,#7a3d08,#d4831f)}
+#industries .grid article:nth-child(4)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2021h18M6%2021V4h3v17M9%205h12l-3%204H9M17%209v5h-2%27/%3E%3C/svg%3E")}
+#industries .grid article:nth-child(5){background:linear-gradient(150deg,#7d1c38,#cf4a6a)}
+#industries .grid article:nth-child(5)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%203h6v6h6v6h-6v6H9v-6H3V9h6z%27/%3E%3C/svg%3E")}
+#industries .grid article:nth-child(6){background:linear-gradient(150deg,#1f5a2a,#4ea356)}
+#industries .grid article:nth-child(6)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M13%202L4%2014h7l-1%208%209-12h-7z%27/%3E%3C/svg%3E")}
+/* Automotive uses a photo, darkened so the text stays readable */
+#industries .grid article:nth-child(2){background:linear-gradient(#04201f4d,#04201fbf),url('../assets/industries/automotive.webp') center/cover}
+/* Industrial automation photo, centred on the robot arm */
+#industries .grid article:nth-child(3){background:linear-gradient(#1a0f3a4d,#1a0f3acc),url('../assets/industries/automation.webp') 55% center/cover}
+/* Aerospace photo, centred on the engine */
+#industries .grid article:nth-child(1){background:linear-gradient(#06203f59,#06203fcc),url('../assets/industries/aerospace.webp') center/cover}
+/* Heavy engineering photo, framed on the welders */
+#industries .grid article:nth-child(4){background:linear-gradient(#2a150359,#2a1503cc),url('../assets/industries/heavy-engineering.webp') center 60%/cover}
+/* Energy and power photo, centred on the grid and storage tanks */
+#industries .grid article:nth-child(6){background:linear-gradient(#0a2a1259,#0a2a12cc),url('../assets/industries/energy-power.webp') center/cover}
+/* Medical equipment photo, centred on the surgical light and table */
+#industries .grid article:nth-child(5){background:linear-gradient(#2e0a1659,#2e0a16cc),url('../assets/industries/medical.webp') center/cover}
+
+/* Scroll story: the section is tall and its contents stay pinned while the photos arrive */
+#industries .veil,#industries .flyer{display:none}
+#industries.story{padding:0;--w:clamp(180px,min(36vw,calc((100vh - var(--nav,88px) - 150px) / 2.25)),330px)}
+#industries.story .pin{position:sticky;top:var(--nav,88px);height:calc(100vh - var(--nav,88px));display:flex;flex-direction:column;justify-content:center}
+#industries.story h2{margin-bottom:24px}
+#industries.story .veil{display:block;position:absolute;inset:calc(-1 * var(--nav,88px)) calc(50% - 50vw) 0;background:#07111fd9;opacity:0;pointer-events:none;z-index:2}
+#industries.story .flyer{position:absolute;z-index:3;background-size:cover;pointer-events:none}
+#industries.story .grid article{position:relative}
+/* Information panel beside the full photo */
+#industries .caption{display:none}
+#industries.story{overflow-x:clip}
+#industries.story .caption{position:absolute;z-index:5;pointer-events:none;box-sizing:border-box;flex-direction:column;justify-content:center;padding:28px clamp(22px,2.6vw,40px);color:#fff;background:linear-gradient(160deg,var(--top),var(--bottom));border-left:4px solid var(--accent);box-shadow:0 30px 60px #0007}
+#industries.story .caption span{font:500 .85rem 'IBM Plex Mono',monospace;color:var(--accent);letter-spacing:.14em}
+#industries.story .caption h3{margin:10px 0 14px;color:#fff;font-size:clamp(1.6rem,2.6vw,2.4rem)}
+#industries.story .caption p{margin:0 0 18px;color:#ffffffd6;font-size:clamp(.9rem,1.1vw,1.02rem);line-height:1.6}
+#industries.story .caption ul{margin:0;padding:0;list-style:none;border-top:1px solid #ffffff26}
+#industries.story .caption li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff26;font-size:.95rem}
+#industries.story .caption li::before{content:"";flex:none;width:11px;height:10px;background:var(--accent);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+/* Card text scales with the hexagon so it also fits short screens */
+#industries.story .grid article{padding:8px calc(var(--w)*.14)}
+#industries.story .grid article::before{width:calc(var(--w)*.13);height:calc(var(--w)*.13);margin-bottom:calc(var(--w)*.025)}
+#industries.story .grid h3{font-size:calc(var(--w)*.067);margin-bottom:calc(var(--w)*.02)}
+#industries.story .grid p{font-size:calc(var(--w)*.048);line-height:1.35}
+
+/* Section and hexagon gradients */
+section#industries{background:radial-gradient(55% 50% at 12% 22%,#2f8ae052,transparent 70%),radial-gradient(50% 55% at 90% 40%,#19c2b84d,transparent 70%),radial-gradient(60% 45% at 50% 100%,#7a55cc3d,transparent 70%),linear-gradient(165deg,#f4f7fb,#dbe5f1 55%,#c9d9e9)}
+section#industries h2{background:linear-gradient(90deg,#121821 25%,#1f74bd);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;margin-left:auto;margin-right:auto;padding-bottom:.08em}
+#industries .grid article{isolation:isolate;position:relative;--tint:#2f8ae0}
+#industries .grid article::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 30%,var(--tint) 140%),linear-gradient(135deg,#ffffff40,transparent 38%);transition:opacity .25s;opacity:.85}
+#industries .grid article:hover::after{opacity:1}
+#industries .grid article:nth-child(2){--tint:#19c2a5}
+#industries .grid article:nth-child(3){--tint:#8b63e6}
+#industries .grid article:nth-child(4){--tint:#f0952a}
+#industries .grid article:nth-child(5){--tint:#e8527a}
+#industries .grid article:nth-child(6){--tint:#55c466}
+
+/* Soft colour on both sides of the honeycomb */
+section#industries{background:radial-gradient(38% 75% at 0% 50%,#2f8ae070,transparent 100%),radial-gradient(38% 75% at 100% 50%,#19c2b870,transparent 100%),radial-gradient(60% 45% at 50% 100%,#7a55cc3d,transparent 70%),linear-gradient(165deg,#f4f7fb,#dbe5f1 55%,#c9d9e9)}

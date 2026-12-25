@@ -1,0 +1,161 @@
+body section:not(#top) {
+  margin-block: clamp(48px, 6vw, 96px);
+}
+.qa-intro {
+  text-align: center;
+  max-width: 60ch;
+  margin: -22px auto 40px;
+  color: #4a5666;
+  font-size: 1.1rem;
+}
+.qa figure ul {
+  list-style: none;
+  margin: 18px auto 0;
+  padding: 0;
+  max-width: 360px;
+  text-align: left;
+}
+.qa figure li {
+  position: relative;
+  padding: 10px 0 10px 28px;
+  border-top: 1px solid #c3cfdd;
+  color: #1f2a38;
+}
+.qa figure li::before {
+  content: "✓";
+  position: absolute;
+  left: 4px;
+  color: #1668b3;
+  font-weight: 700;
+}
+.qa-flow {
+  list-style: none;
+  counter-reset: q;
+  margin: 56px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.qa-flow li {
+  counter-increment: q;
+  padding: 22px;
+  border-radius: 12px;
+  background: #0f1a2b;
+  color: #b8c6da;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  transition: translate 0.25s;
+}
+.qa-flow li:hover {
+  translate: 0 -6px;
+}
+.qa-flow li::before {
+  content: "0" counter(q);
+  font:
+    700 1.6rem "Chakra Petch",
+    sans-serif;
+  color: #6cbcff;
+}
+.qa-flow b {
+  color: #fff;
+  font-size: 1.1rem;
+}
+.qa figure .scan {
+  stroke: #e0701c;
+  stroke-width: 2.5;
+}
+.qa.anim figure,
+.qa.anim .qa-flow li {
+  opacity: 0;
+  transform: translateY(32px);
+}
+.qa.go figure,
+.qa.go .qa-flow li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s,
+    transform 0.7s,
+    translate 0.25s;
+  transition-delay: var(--d, 0s);
+}
+.qa figure:nth-child(2),
+.qa-flow li:nth-child(2) {
+  --d: 0.2s;
+}
+.qa figure:nth-child(3),
+.qa-flow li:nth-child(3) {
+  --d: 0.4s;
+}
+.qa-flow li:nth-child(4) {
+  --d: 0.6s;
+}
+.qa.anim svg [pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.qa.go svg [pathLength] {
+  animation: q-draw 1.4s 0.3s ease forwards;
+}
+.qa.go svg .o,
+.qa.go svg .k {
+  transform-origin: 166px 106px;
+  animation: q-pop 0.5s 1.6s both;
+}
+.qa.go svg .scan {
+  animation: q-scan 2.4s ease-in-out infinite alternate;
+}
+.qa.go figure:first-child svg .d {
+  animation:
+    q-draw 1.4s 0.3s ease forwards,
+    q-blink 2s 2s ease-in-out infinite;
+}
+@keyframes q-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes q-pop {
+  0% {
+    scale: 0;
+  }
+  70% {
+    scale: 1.15;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes q-scan {
+  to {
+    transform: translateX(120px);
+  }
+}
+@keyframes q-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (max-width: 900px) {
+  .qa-flow {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .qa-flow {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qa.anim figure,
+  .qa.anim .qa-flow li {
+    opacity: 1;
+    transform: none;
+  }
+  .qa.anim svg * {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

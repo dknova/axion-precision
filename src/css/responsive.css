@@ -1,0 +1,13 @@
+@media (max-width: 800px) {
+  #menu {
+    display: block;
+  }
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+  }
+  nav.open {
+    display: flex;
+  }
+}

@@ -1,0 +1,32 @@
+#viewer {
+  position: relative;
+  height: min(65vh, 600px);
+  min-height: 360px;
+  background: radial-gradient(circle at 50% 40%, #ffffff, #c5d0da);
+  margin-top: 20px;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+  padding: 3px 7px;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 0;
+}
+#info {
+  border-left: 4px solid var(--blue);
+  padding-left: 12px;
+}
